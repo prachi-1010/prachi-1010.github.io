@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ profile.name }} — Research &amp; Engineering Updates</title>
+    <link>{{ request.url_root }}</link>
+    <description>{{ profile.summary }}</description>
+    <language>en-in</language>
+    <lastBuildDate>{{ build_date }}</lastBuildDate>
+    <atom:link href="{{ url_for('rss_feed', _external=True) }}" rel="self" type="application/rss+xml" />
+    {% for item in research %}
+    <item>
+      <title>{{ item.title }}</title>
+      <link>{{ url_for('homepage', _external=True) }}#hackathons</link>
+      <description>{{ item.description }}</description>
+      <guid isPermaLink="false">research-{{ loop.index }}</guid>
+    </item>
+    {% endfor %}
+    {% for project in projects %}
+    <item>
+      <title>{{ project.title }}</title>
+      <link>{{ url_for('project_detail', slug=project.slug, _external=True) }}</link>
+      <description>{{ project.short_desc }}</description>
+      <guid>{{ url_for('project_detail', slug=project.slug, _external=True) }}</guid>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

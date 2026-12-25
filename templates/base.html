@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="author" content="Prachi Tataria" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+  {% block seo %}
+  <title>{{ profile.name }} — ICT Engineer, ML Researcher &amp; Full-Stack Developer</title>
+  <meta name="description" content="{{ profile.summary }}" />
+  <meta name="keywords" content="Prachi Tataria, PDEU ICT, Machine Learning Engineer India, 6G Federated Learning IEEE TENCON 2026, PySpark FastAPI React Developer, Next.js Prisma Developer, ESP32 IoT Developer, Data Science Intern Ahmedabad, Gandhinagar" />
+  <link rel="canonical" href="{{ request.base_url }}" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Prachi Tataria — Portfolio" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="{{ request.base_url }}" />
+  <meta property="og:title" content="{{ profile.name }} — ICT Engineer, ML Researcher &amp; Full-Stack Developer" />
+  <meta property="og:description" content="{{ profile.summary }}" />
+  <meta property="og:image" content="{{ url_for('static', filename='images/prachi.jpg', _external=True) }}" />
+  <meta property="og:image:alt" content="Prachi Tataria — ICT Engineer &amp; ML Researcher" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ profile.name }} — ICT Engineer &amp; ML Researcher" />
+  <meta name="twitter:description" content="{{ profile.summary }}" />
+  <meta name="twitter:image" content="{{ url_for('static', filename='images/prachi.jpg', _external=True) }}" />
+  {% endblock %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Prachi Tataria",
+    "url": "{{ request.url_root }}",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Person",
+      "name": "Prachi Tataria",
+      "url": "{{ request.url_root }}"
+    }
+  }
+  </script>
+  {% block structured_data %}{% endblock %}
+
+  {% if portrait_file %}
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename=portrait_file) }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename=portrait_file) }}" />
+  {% endif %}
+  <link rel="manifest" href="{{ url_for('manifest') }}" />
+  <link rel="alternate" type="application/rss+xml" title="Prachi Tataria — Research &amp; Systems" href="{{ url_for('rss_feed') }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </noscript>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="top-flicker-wrap" aria-hidden="true">
+    <div class="flicker-mask">
+      <canvas class="flicker-grid"></canvas>
+    </div>
+  </div>
+
+  <main class="main-col">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Dock navigation">
+      <a href="{{ url_for('homepage') }}" class="dock-item" aria-label="Home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="dock-tooltip">Home</span>
+      </a>
+      <a href="{{ url_for('projects_index') }}" class="dock-item" aria-label="Projects">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span class="dock-tooltip">Projects</span>
+      </a>
+      <a href="{{ url_for('homepage') }}#hackathons" class="dock-item" aria-label="Research and Community">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+        <span class="dock-tooltip">Research</span>
+      </a>
+
+      <div class="dock-sep" role="separator" aria-hidden="true"></div>
+
+      <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        <span class="dock-tooltip">LinkedIn</span>
+      </a>
+      <a href="mailto:{{ profile.email }}" class="dock-item" aria-label="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="dock-tooltip">Email</span>
+      </a>
+      <a href="{{ url_for('resume_view') }}" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="Resume">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span class="dock-tooltip">Resume</span>
+      </a>
+      <a href="{{ url_for('links') }}" class="dock-item" aria-label="Links">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="dock-tooltip">Links</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

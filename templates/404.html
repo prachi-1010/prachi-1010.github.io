@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}404 — {{ profile.name }}{% endblock %}
+
+{% block content %}
+<section class="blur-fade">
+  <div class="contact-box">
+    <div class="contact-pill-top"><span class="dark-pill">404</span></div>
+    <h1 class="big-heading">Page not found</h1>
+    <p class="center-sub" style="margin: 12px auto 20px;">The page you requested doesn&rsquo;t exist.</p>
+    <a href="{{ url_for('homepage') }}" class="btn btn-dark">Return Home</a>
+  </div>
+</section>
+{% endblock %}

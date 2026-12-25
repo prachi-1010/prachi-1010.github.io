@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180" role="img" aria-label="Full-Stack Quiz Website Flow">
+  <defs>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+  <rect width="560" height="180" rx="14" fill="#EEF2FF"/>
+  <rect x="0.5" y="0.5" width="559" height="179" rx="14" fill="none" stroke="#C7D2FE"/>
+
+  <!-- Step 1 -->
+  <rect x="28" y="48" width="140" height="84" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <text x="98" y="79" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" font-weight="600" fill="#4338CA">NextAuth</text>
+  <text x="98" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">User Sign-In &amp;</text>
+  <text x="98" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6B7280">Sessions</text>
+
+  <line x1="168" y1="90" x2="206" y2="90" stroke="#4F46E5" stroke-width="2" marker-end="url(#arr-indigo)"/>
+
+  <!-- Step 2 -->
+  <rect x="210" y="48" width="140" height="84" rx="12" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <text x="280" y="79" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" font-weight="600" fill="#111827">Next.js + Prisma</text>
+  <text x="280" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#4B5563">Timed Quizzes &amp;</text>
+  <text x="280" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#6B7280">PostgreSQL</text>
+
+  <line x1="350" y1="90" x2="388" y2="90" stroke="#4F46E5" stroke-width="2" marker-end="url(#arr-indigo)"/>
+
+  <!-- Step 3 -->
+  <rect x="392" y="48" width="140" height="84" rx="12" fill="#4F46E5"/>
+  <text x="462" y="79" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Progress &amp; UI</text>
+  <text x="462" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#E0E7FF">Score Tracking &amp;</text>
+  <text x="462" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#E0E7FF">Gamification</text>
+</svg>

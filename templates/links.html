@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Links | {{ profile.name }} — Researcher &amp; ICT Engineer</title>
+<meta name="description" content="Connect with {{ profile.name }} — B.Tech ICT student, IEEE TENCON 2026 ML researcher, and full-stack builder. Social links, research projects, resume, and direct contact." />
+<meta name="keywords" content="Prachi Tataria links, Prachi Tataria socials, PDEU ICT, IEEE TENCON 2026, Machine Learning Researcher India, Prachi Tataria resume" />
+<link rel="canonical" href="{{ request.base_url }}" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="{{ request.base_url }}" />
+<meta property="og:title" content="{{ profile.name }} | Social Links &amp; Bio" />
+<meta property="og:description" content="All social profiles, applied research investigations, resume, and contact details for {{ profile.name }}." />
+<meta property="og:image" content="{{ url_for('static', filename='images/prachi.jpg', _external=True) }}" />
+<meta property="og:profile:first_name" content="{{ profile.first_name }}" />
+<meta property="og:profile:last_name" content="{{ profile.last_name }}" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ profile.name }} | Social Links &amp; Bio" />
+<meta name="twitter:description" content="Social links, research highlights, resume, and direct contact for {{ profile.name }}." />
+<meta name="twitter:image" content="{{ url_for('static', filename='images/prachi.jpg', _external=True) }}" />
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "{{ request.base_url }}",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "{{ profile.name }}",
+    "jobTitle": "{{ profile.role }}",
+    "url": "{{ request.url_root }}",
+    "email": "mailto:{{ profile.email }}",
+    "telephone": "+917984114618",
+    "image": "{{ url_for('static', filename='images/prachi.jpg', _external=True) }}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gandhinagar",
+      "addressRegion": "Gujarat",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "{{ profile.linkedin }}"
+    ]
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="links-shell">
+  <a href="{{ url_for('homepage') }}" class="org-sub blur-fade visible" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px;">
+    &larr; Portfolio
+  </a>
+
+  <!-- 1. Profile Card -->
+  <section class="links-card links-profile blur-fade visible">
+    {% if portrait_file %}
+    <div class="links-avatar-wrap">
+      <img src="{{ url_for('static', filename=portrait_file) }}" alt="{{ profile.name }}" width="96" height="96" fetchpriority="high" decoding="async" />
+      <span class="links-status-dot" title="Open to research &amp; internships"></span>
+    </div>
+    {% endif %}
+
+    <h1 class="hero-title" style="font-size: 1.85rem;">{{ profile.name }}</h1>
+    <p class="org-sub" style="margin-top: 4px;">PDEU ICT &rsquo;27 &middot; Gandhinagar, India</p>
+    <p class="prose-about" style="margin: 12px auto 0; max-width: 360px;">
+      Exploring 6G federated learning, scalable data pipelines, and thoughtful human-centered technology.
+    </p>
+
+    <div class="links-icon-row">
+      <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="links-icon-btn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+      <a href="mailto:{{ profile.email }}" aria-label="Email" title="Email" class="links-icon-btn">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+      <a href="{{ profile.phone_href }}" aria-label="Phone" title="Call {{ profile.phone }}" class="links-icon-btn">
+        <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="{{ url_for('resume_view') }}" target="_blank" rel="noopener noreferrer" aria-label="Resume PDF" title="Resume (PDF)" class="links-icon-btn">
+        <i class="fa-solid fa-file-lines"></i>
+      </a>
+      <a href="{{ url_for('homepage') }}#hackathons" aria-label="Research &amp; Community" title="Research &amp; Community" class="links-icon-btn">
+        <i class="fa-solid fa-flask"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. Research & Systems -->
+  <section class="links-card blur-fade visible">
+    <h2 class="links-kicker">Applied Research &amp; Systems</h2>
+    <div class="links-proj-list">
+      {% for project in projects %}
+      <a href="{{ url_for('project_detail', slug=project.slug) }}" class="links-proj-row">
+        <div class="links-proj-thumb">
+          <img src="{{ url_for('static', filename=project.flowchart) }}" alt="{{ project.title }}" width="52" height="38" loading="lazy" decoding="async" />
+        </div>
+        <div style="min-width: 0; flex: 1;">
+          <div style="font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ project.title }}</div>
+          <div class="org-sub" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ project.category }}</div>
+        </div>
+        <span class="links-proj-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <a href="{{ url_for('projects_index') }}" class="org-sub" style="display: inline-block; margin-top: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px;">
+      All investigations &amp; case studies &rarr;
+    </a>
+  </section>
+
+  <!-- 3. Quick Message -->
+  <section class="links-card blur-fade">
+    <h2 class="links-kicker">Collaborate or Say Hello</h2>
+    <p class="org-sub" style="margin: 0 0 14px;">Interested in research, internships, or building together? Leave a quick note.</p>
+
+    <form class="contact-form" action="{{ url_for('api_contact') }}" method="POST" style="margin-top: 0; border-top: none; padding-top: 0;" novalidate>
+      <textarea name="message" required rows="3" placeholder="Tell me about the opportunity or research topic..." class="input" style="resize: vertical;"></textarea>
+      <input name="email" type="email" required placeholder="Your email (so I can reply)" class="input" />
+      <button type="submit" class="btn btn-dark" style="width: 100%; justify-content: center;">Send Note</button>
+      <div class="form-feedback" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- 4. Research Highlight + Direct Call -->
+  <div class="links-two-grid blur-fade">
+    <a href="{{ url_for('homepage') }}#hackathons" class="links-action-tile">
+      <div class="links-tile-icon" style="color: #2563eb; background: #eff6ff; border-color: #dbeafe;">
+        <i class="fa-solid fa-satellite-dish"></i>
+      </div>
+      <div style="min-width: 0;">
+        <div style="font-size: 0.86rem; font-weight: 600;">IEEE TENCON &rsquo;26</div>
+        <div class="org-sub" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">6G Federated Learning</div>
+      </div>
+    </a>
+
+    <a href="mailto:{{ profile.email }}?subject=Connecting%20via%20Portfolio" class="links-action-tile">
+      <div class="links-tile-icon" style="color: #16a34a; background: #f0fdf4; border-color: #dcfce7;">
+        <i class="fa-solid fa-calendar-check"></i>
+      </div>
+      <div style="min-width: 0;">
+        <div style="font-size: 0.86rem; font-weight: 600;">Direct Email</div>
+        <div class="org-sub" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ profile.email }}</div>
+      </div>
+    </a>
+  </div>
+
+  <footer class="blur-fade" style="text-align: center; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+    <a href="{{ url_for('resume_view') }}" target="_blank" rel="noopener noreferrer" class="btn">
+      <i class="fa-regular fa-file-lines"></i>
+      Download Resume (PDF)
+    </a>
+    <p class="org-sub" style="font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;">&copy; {{ current_year }} {{ profile.name }}</p>
+  </footer>
+</div>
+{% endblock %}

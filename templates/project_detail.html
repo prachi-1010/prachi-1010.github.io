@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>{{ project.title }} — {{ profile.name }} | Case Study</title>
+<meta name="description" content="{{ project.overview }}" />
+<meta name="keywords" content="{{ project.title }}, {{ project.tech | join(', ') }}, Prachi Tataria" />
+<link rel="canonical" href="{{ request.base_url }}" />
+
+<meta property="og:type" content="article" />
+<meta property="og:url" content="{{ request.base_url }}" />
+<meta property="og:title" content="{{ project.title }} — {{ profile.name }}" />
+<meta property="og:description" content="{{ project.short_desc }}" />
+<meta property="og:image" content="{{ url_for('static', filename='images/prachi.jpg', _external=True) }}" />
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "{{ project.title }}",
+  "description": "{{ project.overview }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ profile.name }}"
+  },
+  "keywords": "{{ project.tech | join(', ') }}"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ url_for('homepage', _external=True) }}"},
+    {"@type": "ListItem", "position": 2, "name": "Projects", "item": "{{ url_for('projects_index', _external=True) }}"},
+    {"@type": "ListItem", "position": 3, "name": "{{ project.title }}", "item": "{{ request.base_url }}"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="section-stack blur-fade visible">
+  <a href="{{ url_for('projects_index') }}" class="org-sub" style="text-decoration: underline; text-underline-offset: 3px;">&larr; All projects</a>
+  <h1 class="hero-title" style="font-size: clamp(1.9rem, 4vw, 2.5rem);">{{ project.title }}</h1>
+  <p class="hero-subtitle" style="font-size: 0.98rem;">{{ project.overview }}</p>
+
+  <div class="project-tags">
+    {% for tech in project.tech %}
+    <span class="tag-badge">{{ tech }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="blur-fade visible">
+  <div class="project-card">
+    <div class="project-media">
+      <img src="{{ url_for('static', filename=project.flowchart) }}" alt="{{ project.flowchart_alt }}" width="560" height="180" style="height: auto;" decoding="async" />
+    </div>
+  </div>
+</section>
+
+<section class="section-stack blur-fade">
+  <h2 class="sec-h2">Key Observations &amp; Methodology</h2>
+  <div class="org-details" style="margin-left: 0;">
+    <ul>
+      {% for pt in project.highlights %}
+      <li>{{ pt }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section-stack blur-fade">
+  <h2 class="sec-h2">Experimental Pipeline</h2>
+  <div class="projects-grid">
+    {% for node in project.architecture %}
+    <div class="project-card" style="padding: 16px;">
+      <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted-foreground);">{{ node.step }}</div>
+      <div style="font-weight: 600; font-size: 0.9rem; margin: 4px 0;">{{ node.title }}</div>
+      <div style="font-size: 0.8rem; color: var(--muted-foreground);">{{ node.detail }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+    <a href="{{ url_for('project_detail', slug=prev_project.slug) }}" class="btn">&larr; {{ prev_project.title }}</a>
+    <a href="{{ url_for('project_detail', slug=next_project.slug) }}" class="btn btn-dark">Next: {{ next_project.title }} &rarr;</a>
+  </div>
+</section>
+{% endblock %}

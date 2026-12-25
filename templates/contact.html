@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Contact — {{ profile.name }} | Internships &amp; Research</title>
+<meta name="description" content="Contact Prachi Tataria for software engineering &amp; machine learning internships, research collaborations, or full-stack projects." />
+<link rel="canonical" href="{{ request.base_url }}" />
+{% endblock %}
+
+{% block content %}
+<section class="section-stack blur-fade visible">
+  <a href="{{ url_for('homepage') }}" class="org-sub" style="text-decoration: underline; text-underline-offset: 3px;">&larr; Back home</a>
+
+  <div class="contact-box" style="margin-top: 12px;">
+    <div class="contact-flicker-wrap" aria-hidden="true">
+      <div class="flicker-mask">
+        <canvas class="flicker-grid"></canvas>
+      </div>
+    </div>
+
+    <div class="contact-pill-top">
+      <span class="dark-pill">Contact</span>
+    </div>
+
+    <div class="contact-inner">
+      <h1 class="big-heading">Get in Touch</h1>
+      <p class="center-sub" style="margin: 10px auto 0;">
+        Email <a href="mailto:{{ profile.email }}" style="color: var(--link-blue); text-decoration: underline;">{{ profile.email }}</a> or send a message below.
+      </p>
+
+      <form class="contact-form" action="{{ url_for('api_contact') }}" method="POST" novalidate>
+        <div class="form-row">
+          <input name="name" type="text" class="input" placeholder="Your name" required />
+          <input name="email" type="email" class="input" placeholder="Your email" required />
+        </div>
+        <textarea name="message" rows="4" class="input" placeholder="Hello Prachi..." required style="resize: vertical;"></textarea>
+        <button type="submit" class="btn btn-dark">Send Message</button>
+        <div class="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

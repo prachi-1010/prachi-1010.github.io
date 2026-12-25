@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Message Sent — {{ profile.name }}</title>
+<meta name="robots" content="noindex, follow" />
+{% endblock %}
+
+{% block content %}
+<section class="blur-fade visible">
+  <div class="contact-box">
+    <div class="contact-pill-top"><span class="dark-pill">Sent</span></div>
+    <h1 class="big-heading">Thank you!</h1>
+    <p class="center-sub" style="margin: 12px auto 22px;">
+      Your message for {{ profile.first_name }} has been received. She&rsquo;ll get back to you shortly.
+    </p>
+    <a href="{{ url_for('homepage') }}" class="btn btn-dark">Return Home</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Projects — {{ profile.name }} | PySpark, IoT, Next.js &amp; ML</title>
+<meta name="description" content="Explore engineering projects by Prachi Tataria: IndiaRail Insight (PySpark + FastAPI + React), Smart Home Security &amp; Energy (ESP32-S3 + MQTT), Full-Stack Quiz Website (Next.js + Prisma), and Systems/NLP builds." />
+<meta name="keywords" content="Prachi Tataria projects, IndiaRail Insight PySpark, Smart Home ESP32 MQTT, Full-Stack Quiz Next.js Prisma, Logisim 16-bit CPU, PDEU projects" />
+<link rel="canonical" href="{{ request.base_url }}" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="{{ request.base_url }}" />
+<meta property="og:title" content="Projects — {{ profile.name }}" />
+<meta property="og:description" content="PySpark big data ETL, ESP32-S3 IoT smart home automation, Next.js full-stack apps, and systems builds by Prachi Tataria." />
+<meta property="og:image" content="{{ url_for('static', filename='images/prachi.jpg', _external=True) }}" />
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Projects — {{ profile.name }}",
+  "url": "{{ request.base_url }}",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {% for p in projects %}
+      {
+        "@type": "ListItem",
+        "position": {{ loop.index }},
+        "name": "{{ p.title }}",
+        "url": "{{ url_for('project_detail', slug=p.slug, _external=True) }}"
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="section-stack blur-fade visible">
+  <a href="{{ url_for('homepage') }}" class="org-sub" style="text-decoration: underline; text-underline-offset: 3px;">&larr; Back home</a>
+  <h1 class="hero-title" style="font-size: 2.2rem;">Applied Research &amp; Systems</h1>
+  <p class="hero-subtitle">Structured investigations across PySpark delay modeling, edge IoT telemetry, learner analytics, and computational foundations.</p>
+</section>
+
+<section class="projects-grid blur-fade visible">
+  {% for project in projects %}
+  <a href="{{ url_for('project_detail', slug=project.slug) }}" class="project-card">
+    <div class="project-media">
+      <img src="{{ url_for('static', filename=project.flowchart) }}" alt="{{ project.flowchart_alt }}" width="560" height="180" loading="lazy" decoding="async" />
+    </div>
+    <div class="project-body">
+      <div>
+        <h2 class="project-title">{{ project.title }}</h2>
+        <time class="project-time">{{ project.period }}</time>
+      </div>
+      <p class="project-desc">{{ project.short_desc }}</p>
+      <div class="project-tags">
+        {% for tech in project.tech %}
+        <span class="tag-badge">{{ tech }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

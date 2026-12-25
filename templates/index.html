@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "{{ profile.name }}",
+  "url": "{{ request.url_root }}",
+  "image": "{{ url_for('static', filename='images/prachi.jpg', _external=True) }}",
+  "jobTitle": "ICT Engineering Student, ML Researcher & Full-Stack Developer",
+  "description": "{{ profile.summary }}",
+  "email": "{{ profile.email }}",
+  "telephone": "+917984114618",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gandhinagar",
+    "addressRegion": "Gujarat",
+    "addressCountry": "IN"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Pandit Deendayal Energy University"
+  },
+  "sameAs": [
+    "{{ profile.linkedin }}"
+  ],
+  "knowsAbout": [
+    "Python", "Machine Learning", "Data Science", "Federated Learning",
+    "6G CF-mMIMO", "XL-MIMO Signal Detection", "LSTM", "Natural Language Processing",
+    "PySpark", "Apache Spark", "ETL Pipelines", "FastAPI", "Flask",
+    "Next.js", "React", "Node.js", "PostgreSQL", "Prisma ORM",
+    "ESP32", "MQTT", "Scikit-learn", "XGBoost", "Streamlit"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Optimization and Performance Analysis of Federated Learning Based Active User Detection for CF-mMIMO Network for 6G Communication System",
+  "author": {
+    "@type": "Person",
+    "name": "Prachi Tataria"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IEEE TENCON 2026, Bali, Indonesia"
+  },
+  "datePublished": "2026-10",
+  "about": ["Federated Learning", "6G Communication", "CF-mMIMO", "LSTM", "Differential Privacy"]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section id="hero" class="blur-fade visible">
+  <div class="hero-row">
+    <div class="hero-text">
+      <h1 class="hero-title">{{ profile.greeting }}</h1>
+      <p class="hero-subtitle">{{ profile.tagline }}</p>
+    </div>
+
+    {% if portrait_file %}
+    <div class="hero-avatar">
+      <img src="{{ url_for('static', filename=portrait_file) }}" alt="Prachi Tataria — ICT Engineer &amp; ML Researcher" width="108" height="108" fetchpriority="high" decoding="async" />
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section id="about" class="section-stack blur-fade visible">
+  <h2 class="sec-h2">About</h2>
+  <div class="prose-about" style="display: flex; flex-direction: column; gap: 10px;">
+    <p>
+      I&rsquo;m currently pursuing my <a href="#education">B.Tech in Information &amp; Communication Technology at PDEU (CGPA 8.83/10)</a>,
+      focusing on machine learning, big data analytics, statistical NLP, and embedded IoT systems.
+    </p>
+    <p>
+      My recent work includes co-authoring <a href="#hackathons">6G federated learning research for IEEE TENCON 2026 in Bali</a>,
+      benchmarking regression and forecasting models as an <a href="#work">ML &amp; Data Science Intern at BrainyBeam Infotech</a>,
+      and serving campus culture and local communities through SPIC MACAY, PDEU&rsquo;s Science &amp; Technical Committee, and
+      <a href="#hackathons">Leo Club Gandhidham</a> (featured in <em>Sandesh</em> &amp; <em>Divya Bhaskar</em>).
+    </p>
+  </div>
+</section>
+
+<section id="work" class="section-stack blur-fade">
+  <h2 class="sec-h2">Work Experience</h2>
+  <div class="row-list">
+    {% for exp in experience %}
+    <details class="org-row" {% if exp.default_open %}open{% endif %}>
+      <summary class="org-summary">
+        <div class="org-left">
+          <div class="org-avatar">
+            <img src="{{ url_for('static', filename=exp.logo) }}" alt="{{ exp.company }} logo" width="40" height="40" loading="lazy" decoding="async" />
+          </div>
+          <div class="org-meta">
+            <div class="org-title">
+              <span>{{ exp.company }}</span>
+              <svg class="org-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+            <div class="org-sub">{{ exp.role }} &middot; {{ exp.location }}</div>
+          </div>
+        </div>
+        <span class="org-period">{{ exp.period }}</span>
+      </summary>
+
+      <div class="org-details">
+        <ul>
+          {% for pt in exp.points %}
+          <li>{{ pt }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="education" class="section-stack blur-fade">
+  <h2 class="sec-h2">Education &amp; Certifications</h2>
+  <div class="row-list">
+    {% for edu in education %}
+    <details class="org-row">
+      <summary class="org-summary">
+        <div class="org-left">
+          <div class="org-avatar">
+            <img src="{{ url_for('static', filename=edu.logo) }}" alt="{{ edu.school }} logo" width="40" height="40" loading="lazy" decoding="async" />
+          </div>
+          <div class="org-meta">
+            <div class="org-title">
+              <span>{{ edu.school }}</span>
+              <svg class="org-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+            <div class="org-sub">{{ edu.degree }}</div>
+          </div>
+        </div>
+        <span class="org-period">{{ edu.period }}</span>
+      </summary>
+
+      <div class="org-details">
+        <p style="margin: 0; line-height: 1.58;">
+          {{ edu.details }}
+          {% if edu.url %}
+          <a href="{{ edu.url }}" target="_blank" rel="noopener noreferrer" style="color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px;">{{ edu.url_label }} &#8599;</a>
+          {% endif %}
+        </p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="skills" class="section-stack blur-fade">
+  <div>
+    <h2 class="sec-h2">Skills</h2>
+    <p class="org-sub" style="margin-top: 4px;">Core languages, machine learning toolkits, big data engines, web stacks, and embedded hardware.</p>
+  </div>
+  <div class="skills-wrap">
+    {% for skill in skills_pills %}
+    <div class="skill-pill">
+      <i class="{{ skill.icon }}" aria-hidden="true"></i>
+      <span>{{ skill.name }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="projects" class="section-stack blur-fade" style="gap: 32px;">
+  <div class="center-head">
+    <div class="divider-pill-row">
+      <div class="divider-line-l"></div>
+      <span class="dark-pill">Applied Research &amp; Systems</span>
+      <div class="divider-line-r"></div>
+    </div>
+    <h2 class="big-heading">Investigations &amp; technical builds</h2>
+    <p class="center-sub">
+      From distributed delay propagation modeling and edge IoT telemetry to statistical NLP and assessment analytics—each project starts as a structured inquiry.
+    </p>
+  </div>
+
+  <div class="projects-grid">
+    {% for project in projects %}
+    <a href="{{ url_for('project_detail', slug=project.slug) }}" class="project-card">
+      <div class="project-media">
+        <img src="{{ url_for('static', filename=project.flowchart) }}" alt="{{ project.flowchart_alt }}" width="560" height="180" loading="lazy" decoding="async" />
+      </div>
+      <div class="project-body">
+        <div class="project-title-row">
+          <div>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <time class="project-time">{{ project.period }}</time>
+          </div>
+        </div>
+        <p class="project-desc">{{ project.short_desc }}</p>
+        <div class="project-tags">
+          {% for tech in project.tech %}
+          <span class="tag-badge">{{ tech }}</span>
+          {% endfor %}
+        </div>
+        <div style="margin-top: 4px;">
+          <span class="badge-dark">Methodology &amp; Findings &rarr;</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="hackathons" class="section-stack blur-fade" style="gap: 32px;">
+  <div class="center-head">
+    <div class="divider-pill-row">
+      <div class="divider-line-l"></div>
+      <span class="dark-pill">Research &amp; Community</span>
+      <div class="divider-line-r"></div>
+    </div>
+    <h2 class="big-heading">I like exploring &amp; helping</h2>
+    <p class="center-sub">
+      From co-authoring 6G wireless research for IEEE TENCON 2026 in Bali to leading campus culture and serving my local community.
+    </p>
+  </div>
+
+  <ul class="timeline-wrap" style="list-style: none; margin-top: 0; margin-bottom: 0; padding-top: 4px;">
+    {% for item in timeline %}
+    <li class="tl-item">
+      <div class="tl-dot" aria-hidden="true">
+        <i class="{{ item.icon }}"></i>
+      </div>
+      <div class="tl-date">{{ item.date }}</div>
+      <h3 class="tl-title">{{ item.title }}</h3>
+      <div class="tl-loc">{{ item.location }}</div>
+      <p class="tl-desc">{{ item.description }}</p>
+      {% if item.image %}
+      <div class="tl-media">
+        <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.image_alt }}" width="640" height="360" loading="lazy" decoding="async" />
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="contact" class="blur-fade">
+  <div class="contact-box">
+    <div class="contact-flicker-wrap" aria-hidden="true">
+      <div class="flicker-mask">
+        <canvas class="flicker-grid"></canvas>
+      </div>
+    </div>
+
+    <div class="contact-pill-top">
+      <span class="dark-pill">Contact</span>
+    </div>
+
+    <div class="contact-inner">
+      <h2 class="big-heading">Get in Touch</h2>
+      <p class="center-sub" style="margin: 12px auto 0;">
+        Want to chat? Send me a message below, reach out on
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" style="color: var(--link-blue); text-decoration: underline; text-underline-offset: 3px;">LinkedIn</a>,
+        or email me at
+        <a href="mailto:{{ profile.email }}" style="color: var(--link-blue); text-decoration: underline; text-underline-offset: 3px;">{{ profile.email }}</a>.
+      </p>
+
+      <div class="contact-actions">
+        <a href="{{ url_for('resume_view') }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">View Resume</a>
+        <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <a href="{{ profile.phone_href }}" class="btn">{{ profile.phone }}</a>
+      </div>
+
+      <form class="contact-form" action="{{ url_for('api_contact') }}" method="POST" novalidate>
+        <div class="form-row">
+          <input name="name" type="text" class="input" placeholder="Your name" required />
+          <input name="email" type="email" class="input" placeholder="Your email" required />
+        </div>
+        <textarea name="message" rows="3" class="input" placeholder="Write a quick note for Prachi..." required style="resize: vertical;"></textarea>
+        <button type="submit" class="btn btn-dark">Send Message</button>
+        <div class="form-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
