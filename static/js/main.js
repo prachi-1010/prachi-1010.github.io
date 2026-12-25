@@ -126,6 +126,10 @@
           body: JSON.stringify(payload)
         })
           .then(function (res) {
+            var ct = res.headers.get('content-type') || '';
+            if (!ct.includes('application/json')) {
+              throw new Error('static-host');
+            }
             return res.json().then(function (data) { return { ok: res.ok, data: data }; });
           })
           .then(function (result) {
@@ -141,10 +145,21 @@
             }
           })
           .catch(function () {
-            if (feedback) {
-              feedback.className = 'form-feedback error';
-              feedback.textContent = 'Unable to send right now. Please email tatariaprachi10@gmail.com.';
+            if (!payload.email || payload.email.indexOf('@') === -1 || !payload.message.trim()) {
+              if (feedback) {
+                feedback.className = 'form-feedback error';
+                feedback.textContent = 'Please enter a valid email address and message.';
+              }
+              return;
             }
+            var subject = encodeURIComponent('Portfolio Note from ' + (payload.name.trim() || payload.email.trim()));
+            var body = encodeURIComponent('From: ' + (payload.name.trim() || 'Visitor') + ' (' + payload.email.trim() + ')\n\n' + payload.message.trim());
+            window.location.href = 'mailto:tatariaprachi10@gmail.com?subject=' + subject + '&body=' + body;
+            if (feedback) {
+              feedback.className = 'form-feedback success';
+              feedback.textContent = 'Opening your email app to send directly to tatariaprachi10@gmail.com.';
+            }
+            form.reset();
           })
           .finally(function () {
             if (btn) btn.disabled = false;
