@@ -1,6 +1,6 @@
 # Prachi Tataria — Portfolio Website
 
-A warm, clean, light-mode portfolio website built with **Flask**, **HTML**, **CSS**, and **JavaScript**.
+Live at **https://prachi-1010.github.io/** (built from **Flask**, **HTML**, **CSS**, and **JavaScript**, automatically frozen and deployed via GitHub Actions).
 
 ## Run Locally
 
