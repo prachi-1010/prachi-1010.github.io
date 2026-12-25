@@ -60,7 +60,7 @@ def write_redirect_html(dest: Path, target_url: str, title: str = "Redirecting..
     dest.write_text(html, encoding="utf-8")
 
 
-def build(out_dir: Path, base_path: str = "/portfolio", origin: str = "https://prachi-1010.github.io") -> None:
+def build(out_dir: Path, base_path: str = "", origin: str = "https://prachi-1010.github.io") -> None:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -139,6 +139,6 @@ def build(out_dir: Path, base_path: str = "/portfolio", origin: str = "https://p
 
 if __name__ == "__main__":
     target_dir = Path(os.environ.get("OUTPUT_DIR", "dist"))
-    bp = os.environ.get("BASE_PATH", "/portfolio")
+    bp = os.environ.get("BASE_PATH", "")
     org = os.environ.get("SITE_ORIGIN", "https://prachi-1010.github.io")
     build(target_dir, base_path=bp, origin=org)
